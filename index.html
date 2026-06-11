@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FTCE Professional Education Test (083) — 60 Question Practice Exam</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black: #0a0a0a;
+  --white: #fafaf8;
+  --gray-100: #f0efe9;
+  --gray-200: #e2e1d8;
+  --gray-300: #c8c7bc;
+  --gray-500: #8a8980;
+  --gray-700: #4a4940;
+  --accent: #1a1a1a;
+  --pass: #1a5c2a;
+  --pass-bg: #e8f5ec;
+  --fail: #8b1a1a;
+  --fail-bg: #faeaea;
+  --warn: #7a4f00;
+  --warn-bg: #fef8e7;
+  --flag: #7a4f00;
+  --flag-bg: #fff8e1;
+  --correct-bg: #e8f5ec;
+  --correct-border: #2d7a42;
+  --wrong-bg: #faeaea;
+  --wrong-border: #c0392b;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--gray-100);
+  color: var(--black);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── HEADER ─────────────────────────────────────────────────────── */
+.site-header {
+  background: var(--black);
+  color: var(--white);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid var(--gray-700);
+}
+
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+.header-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--gray-300);
+  letter-spacing: 0.05em;
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+.timer-block {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  background: rgba(255,255,255,0.08);
+  padding: 6px 14px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.15);
+  min-width: 90px;
+  text-align: center;
+}
+
+.timer-block.warn { color: #f5a623; border-color: #f5a623; background: rgba(245,166,35,0.1); }
+.timer-block.danger { color: #e74c3c; border-color: #e74c3c; background: rgba(231,76,60,0.1); animation: pulse 1s infinite; }
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.7} }
+
+/* ── LAYOUT ─────────────────────────────────────────────────────── */
+.layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── SIDEBAR ─────────────────────────────────────────────────────── */
+.sidebar {
+  position: sticky;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sidebar-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sidebar-card-hdr {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.stat-cell {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--gray-200);
+  border-right: 1px solid var(--gray-200);
+}
+.stat-cell:nth-child(even) { border-right: none; }
+.stat-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+.stat-val {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+  display: block;
+  line-height: 1;
+}
+.stat-val.blue { color: #1a56a0; }
+.stat-val.amber { color: var(--warn); }
+.stat-val.green { color: var(--pass); }
+.stat-val.red { color: var(--fail); }
+.stat-lbl { font-size: 11px; color: var(--gray-500); display: block; margin-top: 4px; font-family: var(--mono); }
+
+.progress-wrap { padding: 10px 14px; border-bottom: 1px solid var(--gray-200); }
+.progress-track { height: 5px; background: var(--gray-200); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--black); border-radius: 3px; transition: width 0.4s ease; }
+.progress-lbl { font-family: var(--mono); font-size: 10px; color: var(--gray-500); margin-top: 5px; letter-spacing: 0.05em; }
+
+/* ── NAV GRID ───────────────────────────────────────────────────── */
+.nav-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+  padding: 10px;
+}
+
+.nav-btn {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  border: 1px solid var(--gray-200);
+  background: var(--white);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--gray-500);
+  cursor: pointer;
+  transition: all 0.12s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-btn:hover { border-color: var(--black); color: var(--black); }
+.nav-btn.answered { background: var(--gray-200); color: var(--black); border-color: var(--gray-300); }
+.nav-btn.flagged { background: var(--flag-bg); color: var(--flag); border-color: #f0c040; }
+.nav-btn.active { border: 2px solid var(--black); color: var(--black); font-weight: 600; background: var(--white); }
+.nav-btn.correct { background: var(--correct-bg); color: var(--pass); border-color: var(--correct-border); }
+.nav-btn.wrong { background: var(--wrong-bg); color: var(--fail); border-color: var(--wrong-border); }
+
+/* ── SIDEBAR ACTIONS ─────────────────────────────────────────────── */
+.sidebar-actions { display: flex; flex-direction: column; gap: 6px; padding: 10px; }
+
+.comp-select {
+  width: 100%;
+  padding: 7px 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--black);
+  cursor: pointer;
+}
+
+.filter-row { display: flex; gap: 4px; }
+.filter-btn {
+  flex: 1;
+  padding: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--gray-200);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--gray-500);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.12s;
+}
+.filter-btn:hover { border-color: var(--black); color: var(--black); }
+.filter-btn.on { background: var(--black); color: var(--white); border-color: var(--black); }
+
+.btn-submit {
+  width: 100%;
+  padding: 12px;
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  margin-top: 4px;
+}
+.btn-submit:hover { opacity: 0.85; }
+.btn-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-restart {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  color: var(--black);
+  border: 1px solid var(--gray-300);
+  border-radius: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.12s;
+  margin-top: 4px;
+  display: none;
+}
+.btn-restart:hover { border-color: var(--black); }
+.btn-restart.show { display: block; }
+
+/* ── MAIN AREA ───────────────────────────────────────────────────── */
+.main-area { display: flex; flex-direction: column; gap: 16px; }
+
+/* ── RESULTS BANNER ─────────────────────────────────────────────── */
+.results-banner {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.results-banner.show { display: block; }
+.results-banner-hdr {
+  background: var(--black);
+  color: var(--white);
+  padding: 14px 20px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.results-body { padding: 20px; }
+.score-display {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.score-pct {
+  font-family: var(--mono);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+}
+.score-pct.pass { color: var(--pass); }
+.score-pct.fail { color: var(--fail); }
+.score-detail { font-size: 13px; color: var(--gray-500); }
+.pass-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.pass-badge.pass { background: var(--pass-bg); color: var(--pass); }
+.pass-badge.fail { background: var(--fail-bg); color: var(--fail); }
+
+.comp-table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+.comp-table th {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  padding: 6px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--gray-200);
+}
+.comp-table td { padding: 8px 10px; border-bottom: 1px solid var(--gray-100); font-size: 13px; }
+.comp-table tr:last-child td { border-bottom: none; }
+.comp-score { font-family: var(--mono); font-size: 12px; font-weight: 600; }
+.comp-score.pass { color: var(--pass); }
+.comp-score.fail { color: var(--fail); }
+.bar-track { height: 5px; background: var(--gray-200); border-radius: 3px; overflow: hidden; min-width: 80px; }
+.bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+.bar-fill.high { background: var(--pass); }
+.bar-fill.mid { background: var(--warn); }
+.bar-fill.low { background: var(--fail); }
+
+/* ── QUESTION CARD ───────────────────────────────────────────────── */
+.q-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.q-card.flagged { border-color: #f0c040; border-width: 2px; }
+
+.q-card-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--gray-100);
+  background: var(--gray-100);
+}
+
+.q-meta { display: flex; align-items: center; gap: 10px; }
+.q-num { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--black); }
+.q-comp-tag { font-family: var(--mono); font-size: 10px; color: var(--gray-500); letter-spacing: 0.04em; }
+
+.diff-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+.diff-badge.easy { background: #e8f5ec; color: var(--pass); }
+.diff-badge.medium { background: var(--warn-bg); color: var(--warn); }
+.diff-badge.hard { background: var(--fail-bg); color: var(--fail); }
+
+.q-body { padding: 20px 20px 0; }
+.q-stem { font-size: 15px; line-height: 1.7; margin-bottom: 18px; font-weight: 400; }
+
+.choices { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--gray-200);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.12s;
+  font-size: 14px;
+  line-height: 1.55;
+  background: var(--white);
+}
+.choice:hover:not(.locked) { border-color: var(--black); background: var(--gray-100); }
+.choice.selected { border-color: var(--black); background: var(--gray-100); }
+.choice.locked { cursor: default; }
+.choice.correct-choice { background: var(--correct-bg); border-color: var(--correct-border); border-width: 2px; }
+.choice.wrong-choice { background: var(--wrong-bg); border-color: var(--wrong-border); border-width: 2px; }
+.choice.show-right { background: var(--correct-bg); border-color: var(--correct-border); }
+
+.choice-ltr {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 20px;
+  margin-top: 1px;
+  color: var(--gray-500);
+}
+.choice.selected .choice-ltr,
+.choice:hover:not(.locked) .choice-ltr { color: var(--black); }
+.choice.correct-choice .choice-ltr { color: var(--pass); }
+.choice.wrong-choice .choice-ltr { color: var(--fail); }
+
+.choice-icon {
+  margin-left: auto;
+  font-size: 16px;
+  min-width: 20px;
+  text-align: right;
+}
+
+.explanation {
+  margin: 0 20px 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.65;
+  border-left: 3px solid;
+  display: none;
+  margin-bottom: 16px;
+}
+.explanation.correct-exp { background: var(--correct-bg); border-color: var(--correct-border); }
+.explanation.wrong-exp { background: var(--wrong-bg); border-color: var(--wrong-border); }
+.exp-hdr { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px; }
+.exp-hdr.correct-exp { color: var(--pass); }
+.exp-hdr.wrong-exp { color: var(--fail); }
+
+.q-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--gray-100);
+  background: var(--gray-100);
+}
+
+.flag-toggle {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 5px 12px;
+  border: 1px solid var(--gray-300);
+  border-radius: 4px;
+  background: var(--white);
+  cursor: pointer;
+  transition: all 0.12s;
+  color: var(--gray-700);
+}
+.flag-toggle:hover { border-color: var(--warn); color: var(--warn); }
+.flag-toggle.active { background: var(--flag-bg); border-color: #f0c040; color: var(--flag); }
+
+.nav-arrows { margin-left: auto; display: flex; gap: 6px; }
+.nav-arrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 14px;
+  border: 1px solid var(--gray-300);
+  border-radius: 4px;
+  background: var(--white);
+  cursor: pointer;
+  transition: all 0.12s;
+  letter-spacing: 0.04em;
+  color: var(--black);
+}
+.nav-arrow:hover { border-color: var(--black); background: var(--gray-200); }
+.nav-arrow.primary { background: var(--black); color: var(--white); border-color: var(--black); }
+.nav-arrow.primary:hover { opacity: 0.8; }
+
+/* ── ANSWER KEY (end) ───────────────────────────────────────────── */
+.answer-key-section {
+  display: none;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.answer-key-section.show { display: block; }
+.ak-hdr {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 20px;
+}
+.ak-body { padding: 20px; }
+.ak-intro { font-size: 13px; color: var(--gray-500); margin-bottom: 16px; font-family: var(--mono); }
+.ak-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.ak-item {
+  border: 1px solid var(--gray-200);
+  border-radius: 5px;
+  padding: 8px 6px;
+  text-align: center;
+  font-family: var(--mono);
+}
+.ak-item .ak-qn { font-size: 10px; color: var(--gray-500); display: block; }
+.ak-item .ak-ans { font-size: 16px; font-weight: 600; display: block; margin-top: 2px; }
+.ak-item.correct-key { background: var(--correct-bg); border-color: var(--correct-border); }
+.ak-item.wrong-key { background: var(--wrong-bg); border-color: var(--wrong-border); }
+.ak-item.correct-key .ak-ans { color: var(--pass); }
+.ak-item.wrong-key .ak-ans { color: var(--fail); }
+
+.ak-table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+.ak-table th { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500); padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--gray-200); }
+.ak-table td { padding: 10px 10px; border-bottom: 1px solid var(--gray-100); vertical-align: top; line-height: 1.6; }
+.ak-table tr:last-child td { border-bottom: none; }
+.ak-table tr:nth-child(even) td { background: var(--gray-100); }
+.ak-q-num { font-family: var(--mono); font-weight: 600; font-size: 12px; white-space: nowrap; }
+.ak-answer { font-family: var(--mono); font-weight: 600; font-size: 13px; padding: 2px 8px; border-radius: 3px; display: inline-block; }
+.ak-answer.correct-ans { background: var(--correct-bg); color: var(--pass); }
+.ak-why { font-size: 12.5px; color: var(--gray-700); }
+
+/* ── FOOTER ─────────────────────────────────────────────────────── */
+.site-footer {
+  background: var(--black);
+  color: var(--gray-300);
+  text-align: center;
+  padding: 16px 24px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  margin-top: 40px;
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { position: static; }
+  .score-pct { font-size: 40px; }
+  .ak-grid { grid-template-columns: repeat(5, 1fr); }
+  .nav-grid { grid-template-columns: repeat(6, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">FTCE Professional Education Test — 083</div>
+      <span class="header-sub">60-Question Practice Exam &nbsp;·&nbsp; All 8 Competencies &nbsp;·&nbsp; 20A / 20B / 10C / 10D</span>
+    </div>
+    <div class="timer-block" id="timer">1:15:00</div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-card">
+      <div class="sidebar-card-hdr">Exam Progress</div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+        <div class="progress-lbl" id="prog-lbl">0 of 60 answered</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-cell"><span class="stat-val blue" id="s-ans">0</span><span class="stat-lbl">Answered</span></div>
+        <div class="stat-cell"><span class="stat-val" id="s-rem">60</span><span class="stat-lbl">Remaining</span></div>
+        <div class="stat-cell"><span class="stat-val amber" id="s-flag">0</span><span class="stat-lbl">Flagged</span></div>
+        <div class="stat-cell"><span class="stat-val" id="s-pct">0%</span><span class="stat-lbl">Complete</span></div>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-hdr">Question Navigator</div>
+      <div class="nav-grid" id="nav-grid"></div>
+      <div style="padding:8px 10px;border-top:1px solid var(--gray-200)">
+        <div class="filter-row">
+          <button class="filter-btn on" id="fb-all" onclick="filterNav('all',this)">All</button>
+          <button class="filter-btn" id="fb-un" onclick="filterNav('unanswered',this)">Unanswered</button>
+          <button class="filter-btn" id="fb-fl" onclick="filterNav('flagged',this)">Flagged</button>
+        </div>
+      </div>
+      <div style="padding:8px 10px;border-top:1px solid var(--gray-200)">
+        <select class="comp-select" onchange="jumpComp(this.value); this.value=''">
+          <option value="">Jump to competency…</option>
+          <option value="1">Competency 1 — Instructional Design</option>
+          <option value="2">Competency 2 — Learning Environments</option>
+          <option value="3">Competency 3 — Instructional Delivery</option>
+          <option value="4">Competency 4 — Assessment</option>
+          <option value="5">Competency 5 — Professional Improvement</option>
+          <option value="6">Competency 6 — Professional Conduct</option>
+          <option value="7">Competency 7 — Teaching ELLs</option>
+          <option value="8">Competency 8 — Literacy Strategies</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sidebar-card">
+      <div class="sidebar-card-hdr">Actions</div>
+      <div class="sidebar-actions">
+        <button class="btn-submit" id="submit-btn" onclick="submitExam()">Submit Exam</button>
+        <button class="btn-restart show" id="restart-btn" onclick="restartExam()">↺ Restart Exam</button>
+      </div>
+    </div>
+
+    <div class="sidebar-card" id="legend-card">
+      <div class="sidebar-card-hdr">Legend</div>
+      <div style="padding:10px 14px;display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:11px;">
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:14px;border-radius:3px;background:var(--gray-200);border:1px solid var(--gray-300)"></div>Answered</div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:14px;border-radius:3px;background:var(--flag-bg);border:1px solid #f0c040"></div>Flagged</div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:14px;border-radius:3px;background:var(--white);border:2px solid var(--black)"></div>Current</div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:14px;border-radius:3px;background:var(--correct-bg);border:1px solid var(--correct-border)"></div>Correct (after submit)</div>
+        <div style="display:flex;align-items:center;gap:8px"><div style="width:14px;height:14px;border-radius:3px;background:var(--wrong-bg);border:1px solid var(--wrong-border)"></div>Incorrect (after submit)</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-area" id="main-area">
+    <div class="results-banner" id="results-banner">
+      <div class="results-banner-hdr">Exam Results</div>
+      <div class="results-body">
+        <div class="score-display">
+          <div class="score-pct" id="score-pct"></div>
+          <div class="score-detail" id="score-detail"></div>
+        </div>
+        <div class="pass-badge" id="pass-badge"></div>
+        <table class="comp-table">
+          <thead><tr><th>Competency</th><th>Score</th><th>Performance</th></tr></thead>
+          <tbody id="comp-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="questions-area"></div>
+
+    <div class="answer-key-section" id="answer-key-section">
+      <div class="ak-hdr">Complete Answer Key</div>
+      <div class="ak-body">
+        <div class="ak-intro">Answers shown after exam submission. Correct answers highlighted green, your incorrect selections in red.</div>
+        <div class="ak-grid" id="ak-grid"></div>
+        <table class="ak-table" style="margin-top:24px">
+          <thead><tr><th>#</th><th>Correct Answer</th><th>Competency</th><th>Explanation</th></tr></thead>
+          <tbody id="ak-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  FTCE Professional Education Test (083) Practice Exam &nbsp;·&nbsp; All 8 Competencies &nbsp;·&nbsp; Aligned to Florida B.E.S.T. Standards &nbsp;·&nbsp; Pearson/FDOE Blueprint
+</footer>
+
+<script>
+const Q=[
+{n:1,c:1,comp:"Instructional Design & Planning",diff:"Easy",stem:"Which term describes learning objectives that specify exactly what students must know or demonstrate by the end of a lesson?",ch:["Scope and sequence","Performance objectives","Curriculum mapping","Benchmark assessment"],correct:1,why:"Performance objectives define measurable, actionable targets with a verb, condition, and criterion — the foundation of standards-aligned lesson planning."},
+{n:2,c:1,comp:"Instructional Design & Planning",diff:"Easy",stem:"According to Bloom's revised taxonomy, which cognitive level requires students to combine information to produce something entirely new?",ch:["Analysis","Evaluation","Create","Application"],correct:2,why:"Create (formerly Synthesis) is the apex of Bloom's revised taxonomy. Students generate original products, arguments, or designs — the deepest cognitive engagement."},
+{n:3,c:1,comp:"Instructional Design & Planning",diff:"Medium",stem:"A 6th-grade teacher reviews FAST ELA scores and finds 60% of students scored below proficiency on informational text. What is the MOST appropriate first instructional step?",ch:["Purchase new textbooks aligned to the standard","Design targeted small-group instruction addressing the specific skill gap","Send a note home to parents explaining the scores","Administer another summative test to confirm results"],correct:1,why:"Data-driven instruction requires translating results into targeted small-group intervention — directly addressing the identified gap. This is consistent with MTSS Tier 2 practice."},
+{n:4,c:1,comp:"Instructional Design & Planning",diff:"Medium",stem:"A teacher uses Understanding by Design (UbD). After identifying the enduring understanding, what does she determine NEXT?",ch:["Select engaging instructional activities","Write daily lesson objectives","Determine acceptable evidence of understanding","Choose anchor texts that model the standard"],correct:2,why:"UbD backward design: Stage 1 (desired results) → Stage 2 (assessment evidence) → Stage 3 (learning experiences). Assessment must be designed BEFORE activities or text selection."},
+{n:5,c:1,comp:"Instructional Design & Planning",diff:"Hard",stem:"A class includes WIDA Level 1–2 students, students reading two grades below, and gifted students. Which approach BEST reflects differentiated planning?",ch:["Same lesson for all with extra time for those who need it","Tiered tasks at the same objective with varying complexity, support, and extension","Group all ELL students separately for a parallel lesson","Let gifted students self-direct while the teacher instructs others"],correct:1,why:"Tiered instruction maintains the same standard while adjusting process, product, or content by readiness level — the hallmark of differentiated instruction per Tomlinson's model."},
+{n:6,c:1,comp:"Instructional Design & Planning",diff:"Easy",stem:"Which learning theorist is associated with cognitive development through biological maturation, physical experience, social experience, and equilibration?",ch:["B.F. Skinner","Abraham Maslow","Jean Piaget","Lev Vygotsky"],correct:2,why:"Jean Piaget identified these four factors as the drivers of cognitive development. His constructivist theory holds that learners build knowledge through experience and reflection."},
+{n:7,c:1,comp:"Instructional Design & Planning",diff:"Medium",stem:"Before beginning a new geometry unit, a teacher wants to assess prerequisite skills. Which assessment is MOST appropriate?",ch:["A district-wide benchmark test","A pretest aligned to the specific prerequisite skills","An observation checklist during warm-up","Last quarter's report card grade"],correct:1,why:"A pretest directly assesses prerequisite knowledge before instruction begins — giving the teacher actionable data to differentiate entry points and identify specific gaps."},
+{n:8,c:1,comp:"Instructional Design & Planning",diff:"Hard",stem:"Despite 3 years of questioning-strategy PD, 80% of observations still show teacher-dominated talk. Which approach produces lasting instructional change?",ch:["Purchase resources aligned to higher-order questioning","Implement a coaching cycle: scripted observation, data-based debrief, co-planned lesson with discourse structures, follow-up observation — repeat","Require teachers to attend one additional questioning workshop","Add a new evaluation metric for questioning with announced consequences"],correct:1,why:"Joyce & Showers research shows only coaching cycles with observation, debrief, co-planning, and follow-up produce lasting change. Workshops alone produce only 5–10% transfer to practice."},
+{n:9,c:2,comp:"Learning Environments",diff:"Easy",stem:"A teacher moves physically closer to an off-task student without interrupting instruction. This is an example of:",ch:["Verbal redirection","Proximity control","A logical consequence","Assertive discipline"],correct:1,why:"Proximity control is a non-verbal, low-intervention strategy — the teacher's physical presence near a student naturally redirects behavior without stopping instruction for the rest of the class."},
+{n:10,c:2,comp:"Learning Environments",diff:"Medium",stem:"A recently immigrated student speaks very limited English. Which strategy is MOST culturally and linguistically responsive?",ch:["Direct the student to practice English only to accelerate acquisition","Pair the student with a bilingual peer buddy and incorporate visual supports","Wait until the student learns enough English before including them in group activities","Excuse the student from participation until an ESOL specialist is assigned"],correct:1,why:"Culturally responsive instruction for newcomers includes peer support, visual scaffolding, and immediate inclusion — aligned to the Florida Consent Decree's equal access requirements."},
+{n:11,c:2,comp:"Learning Environments",diff:"Easy",stem:"Which of the following is an example of assistive technology that supports students with visual impairments?",ch:["Interactive whiteboard","Text-to-speech software","Learning management system","Document camera"],correct:1,why:"Text-to-speech software converts written text to audio, enabling students with visual impairments to access written content independently — a core assistive technology for this population."},
+{n:12,c:2,comp:"Learning Environments",diff:"Hard",stem:"A teacher provides grade-level tasks with scaffolded support and praises effort and strategy rather than the outcome. This MOST directly addresses:",ch:["Compliance with IEP requirements","The Pygmalion Effect by maintaining high expectations for all students","Cooperative learning structures","Differentiation by product alone"],correct:1,why:"The Pygmalion Effect (Rosenthal & Jacobson) shows teacher expectations shape student outcomes. Scaffolded grade-level tasks with effort-focused praise (Dweck's growth mindset) communicates high expectations while removing barriers."},
+{n:13,c:2,comp:"Learning Environments",diff:"Medium",stem:"A student with ADHD struggles to sustain attention during a 45-minute class period. Which environmental modification BEST supports this student?",ch:["Seat the student at the back to avoid distracting peers","Preferential seating near the teacher with a structured movement break schedule","Remove all visual materials from the student's desk","Shorten all assignments without an IEP or 504 plan"],correct:1,why:"Preferential seating and movement breaks are evidence-based ADHD accommodations — they address the neurological need for stimulation and proximity support without reducing academic expectations."},
+{n:14,c:3,comp:"Instructional Delivery",diff:"Easy",stem:"Which instructional model follows the sequence: I Do → We Do → You Do?",ch:["Discovery learning","Gradual release of responsibility","Cooperative learning","Direct instruction"],correct:1,why:"The gradual release of responsibility model (Fisher & Frey) moves from teacher modeling (I Do) to collaborative practice (We Do) to independent application (You Do) — systematically scaffolding student independence."},
+{n:15,c:3,comp:"Instructional Delivery",diff:"Easy",stem:"A teacher who uses 'think-alouds' during reading instruction is primarily modeling:",ch:["Fluency and prosody","Metacognitive strategies — the internal thinking process of a skilled reader","Decoding skills for phonemic awareness","Vocabulary acquisition through context clues"],correct:1,why:"Think-alouds externalize invisible cognitive processes — the teacher narrates their thinking (predicting, questioning, monitoring) so students can observe what skilled readers do mentally."},
+{n:16,c:3,comp:"Instructional Delivery",diff:"Medium",stem:"Exit ticket data shows 70% of students did not master today's objective. What should the teacher do FIRST?",ch:["Continue to the next lesson to maintain the pacing guide","Re-teach using a different modality or instructional approach","Give students the answer key so they can self-correct","Assign a practice worksheet for homework"],correct:1,why:"Formative data requires instructional action. 70% non-mastery means re-teaching with a different approach BEFORE moving on — pacing cannot take priority over student mastery."},
+{n:17,c:3,comp:"Instructional Delivery",diff:"Medium",stem:"A student gives a partially correct answer. The teacher responds: 'You're on the right track — what happens if we apply that idea to the second paragraph?' This is BEST described as:",ch:["Positive reinforcement","Corrective feedback","Probing and extending questioning","Wait time"],correct:2,why:"Probing/extending questioning accepts a partial response and pushes students toward deeper thinking — a high-leverage instructional move that keeps students engaged while building complete understanding."},
+{n:18,c:3,comp:"Instructional Delivery",diff:"Hard",stem:"Students can recall water cycle steps but cannot explain why evaporation rates differ between environments. Which strategy BEST addresses this conceptual gap?",ch:["Have students re-read the textbook and highlight key terms","Facilitate a Socratic seminar connecting solar energy, humidity, and temperature to evaporation rate differences","Administer a multiple-choice quiz on water cycle steps","Have students create a water cycle poster"],correct:1,why:"Socratic seminar targets higher-order thinking through structured discussion. Guiding questions connecting variables to phenomena build conceptual understanding that rote recall cannot provide."},
+{n:19,c:3,comp:"Instructional Delivery",diff:"Medium",stem:"Which of the following is an example of indirect instruction?",ch:["Teacher demonstrates a two-step equation on the board","Students investigate properties of shapes using manipulatives and record their own discoveries","Teacher provides explicit vocabulary definitions before reading","Students copy notes from a recorded lecture"],correct:1,why:"Indirect instruction is student-centered and inquiry-based — students discover, investigate, and construct knowledge while the teacher facilitates rather than transmits information."},
+{n:20,c:3,comp:"Instructional Delivery",diff:"Hard",stem:"A teacher wants students to transfer argument analysis skills from a mentor text to their own writing. Per transfer-of-learning research, which sequence is MOST effective?",ch:["Read mentor text, take notes, write a five-paragraph essay","Deconstruct mentor text for structural moves, practice one move in a low-stakes response, apply multiple moves in a full draft with feedback cycles","Assign essay, grade with rubric, re-teach missing skills","Read mentor text, discuss as class, assign essay for homework"],correct:1,why:"Transfer research (Perkins & Salomon) shows near transfer requires explicit deconstruction, deliberate practice with feedback, and gradual complexity increases — the deconstruct-practice-draft sequence."},
+{n:21,c:4,comp:"Assessment Strategies",diff:"Easy",stem:"A student scores at the 72nd percentile on a norm-referenced reading test. This means the student:",ch:["Answered 72% of questions correctly","Scored higher than 72% of students in the norming group","Is reading exactly at grade level","Needs reading remediation"],correct:1,why:"A percentile rank indicates relative standing — the student outperformed 72% of the comparison group. This does NOT indicate percent correct — those are completely different metrics."},
+{n:22,c:4,comp:"Assessment Strategies",diff:"Easy",stem:"Which assessment type identifies a student's specific learning deficits to guide intervention planning?",ch:["Summative assessment","Norm-referenced assessment","Diagnostic assessment","Benchmark assessment"],correct:2,why:"Diagnostic assessments identify the root causes of learning gaps — the 'why' behind below-level performance — to guide targeted, precise intervention planning."},
+{n:23,c:4,comp:"Assessment Strategies",diff:"Medium",stem:"A teacher collects weekly one-minute oral reading fluency probes on struggling readers to track growth. This is an example of:",ch:["Benchmark testing","Progress monitoring","Diagnostic assessment","Outcome measurement"],correct:1,why:"Weekly brief repeated measures of a specific skill tracking student response to intervention is the definition of progress monitoring — a core MTSS/RTI Tier 2 and Tier 3 component."},
+{n:24,c:4,comp:"Assessment Strategies",diff:"Hard",stem:"A student's IEP includes 'extended time — time and a half.' A test is administered in 50 minutes. How much time should this student receive?",ch:["60 minutes","75 minutes","80 minutes","90 minutes"],correct:1,why:"Time and a half = 50 × 1.5 = 75 minutes. IEP accommodations must be implemented with mathematical precision — any error constitutes a procedural violation of the student's rights."},
+{n:25,c:4,comp:"Assessment Strategies",diff:"Medium",stem:"A teacher wants to assess whether students can APPLY the writing process, not just recall its steps. Which format is MOST appropriate?",ch:["A multiple-choice test on the stages of the writing process","A performance task where students write and revise a persuasive essay using peer feedback","A matching section linking writing stages to definitions","An oral quiz where students explain each stage verbally"],correct:1,why:"Performance tasks assess application in authentic context — requiring students to complete the actual writing process directly measures the target skill, not just recall of steps."},
+{n:26,c:4,comp:"Assessment Strategies",diff:"Easy",stem:"Which federal law grants parents the right to inspect and review their child's educational records?",ch:["IDEA","FERPA — Family Educational Rights and Privacy Act","Section 504","ESSA"],correct:1,why:"FERPA (1974) grants parents the right to access, review, and request correction of their child's educational records, and restricts disclosure without written consent."},
+{n:27,c:4,comp:"Assessment Strategies",diff:"Hard",stem:"A student earns As on homework but fails tests on the same material. Which explanation is MOST likely, and what adjustment addresses it?",ch:["The student is cheating on homework; reduce homework grade weight","The student relies on resources at home but lacks independent mastery; add in-class formative checks to assess independent skills","The tests are too difficult; reduce the number of questions","The student has test anxiety; excuse from testing"],correct:1,why:"This pattern signals homework doesn't independently measure knowledge. In-class formative checks (quick writes, whiteboards) assess independent mastery and close the gap between supported practice and test performance."},
+{n:28,c:4,comp:"Assessment Strategies",diff:"Medium",stem:"The primary purpose of a formative assessment is to:",ch:["Establish grading criteria for the class","Guide the pace and direction of future instruction","Determine student mastery for accountability purposes","Rank students relative to their peers"],correct:1,why:"Formative assessment is ongoing, low-stakes, and used to adjust instruction in real time — not to assign grades or rank students. Its primary purpose is instructional decision-making."},
+{n:29,c:5,comp:"Professional Improvement",diff:"Easy",stem:"Which BEST describes 'action research' in education?",ch:["A state-mandated curriculum review process","A teacher-led inquiry: identify a problem, implement a change, collect data, and analyze results","A university-conducted study published in a peer-reviewed journal","A district-administered professional development workshop"],correct:1,why:"Action research is practitioner-led classroom inquiry — identify a problem, implement a solution, collect data, and reflect to directly improve local instructional practice."},
+{n:30,c:5,comp:"Professional Improvement",diff:"Medium",stem:"A professional goal states: 'By March 15, I will implement a Tier 2 vocabulary routine (4 words/week, semantic mapping, spaced repetition), measured by a 15% increase in ESOL students' vocabulary scores by April 30.' This is BEST characterized as:",ch:["Vague and unmeasurable","SMART — Specific, Measurable, Achievable, Relevant, and Time-bound","Too focused on a single subgroup to be valid as a professional goal","A summative assessment strategy, not a professional development goal"],correct:1,why:"This goal meets all SMART criteria: Specific (Tier 2 routine with semantic mapping), Measurable (15% increase), Achievable (structured routine), Relevant (tied to identified gap), and Time-bound (March 15 / April 30)."},
+{n:31,c:5,comp:"Professional Improvement",diff:"Hard",stem:"70% of teachers score 'Developing' on Marzano Element 9: Identifying Critical Information, and student data confirms the same gap. Which PD approach is MOST aligned to this systemic finding?",ch:["Purchase a new literacy curriculum","Design a multi-session PLC cycle: anchor observation videos, peer practice with feedback, classroom implementation, student work analysis in collaborative data cycles","Send all teachers to a one-day literacy conference","Require teachers to observe each other once per semester"],correct:1,why:"A systemic gap requires a systemic, sustained response. Multi-session PLC with video analysis, peer feedback, implementation, and student work review produces the highest transfer (Joyce & Showers research)."},
+{n:32,c:5,comp:"Professional Improvement",diff:"Medium",stem:"A first-year teacher consistently runs out of time before completing the lesson closing activity. Which reflective practice is MOST immediately useful?",ch:["Ask the principal to observe more frequently","Videotape and self-analyze a lesson to identify where time is lost, then restructure with explicit time allocations for each segment","Reduce the number of activities in each lesson until pacing improves","Eliminate the closing activity since it is the least critical portion"],correct:1,why:"Video self-analysis is the most precise reflective tool — the teacher identifies exactly where time is lost and makes targeted structural revisions. Adding time allocations to lesson segments is research-backed planning strategy."},
+{n:33,c:5,comp:"Professional Improvement",diff:"Easy",stem:"Which federal act defines high-quality professional development as sustained, job-embedded, collaborative, and data-driven?",ch:["IDEA","ESSA — Every Student Succeeds Act","FERPA","Section 504"],correct:1,why:"ESSA (2015) defines high-quality PD as job-embedded, data-driven, collaborative, sustained, and focused on improving teacher effectiveness and student outcomes — replacing NCLB's narrower definition."},
+{n:34,c:6,comp:"Professional Conduct",diff:"Easy",stem:"In Florida, which entity investigates educator misconduct and imposes disciplinary action on a teacher's certificate?",ch:["The school principal","The Educational Practices Commission (EPC)","The Florida Commissioner of Education","The district Human Resources department"],correct:1,why:"The EPC is the state body authorized by Florida statute to investigate and impose certificate-level sanctions — including suspension or revocation — for violations of the Principles of Professional Conduct."},
+{n:35,c:6,comp:"Professional Conduct",diff:"Easy",stem:"A teacher suspects a student is being physically abused at home. Under Florida law, the teacher must:",ch:["Report to the principal and let administration handle it","Report directly to the DCF abuse hotline — teachers are mandated reporters","Document observations and share with the guidance counselor first","Wait for additional signs before reporting to confirm the suspicion"],correct:1,why:"Florida law designates teachers as mandated reporters. Upon reasonable suspicion, the teacher must report DIRECTLY to the DCF hotline (1-800-962-2873) — not through administration. Failure to report is a criminal offense."},
+{n:36,c:6,comp:"Professional Conduct",diff:"Medium",stem:"A teacher receives a social media friend request from a current student. The MOST appropriate action is:",ch:["Accept to show the student the teacher cares","Decline and maintain professional boundaries per district social media policy","Accept but restrict what the student can see on the profile","Ask the student why they sent the request before deciding"],correct:1,why:"Florida's Principles of Professional Conduct require appropriate professional boundaries. Accepting social media connections with current students creates ethical, legal, and professional risks — district policies universally prohibit this."},
+{n:37,c:6,comp:"Professional Conduct",diff:"Hard",stem:"A teacher discovers a colleague is copying student test answers into the gradebook to inflate performance data. The MOST appropriate action is:",ch:["Ignore it to avoid conflict with the colleague","Report the concern to the building principal or district ethics hotline — this is academic fraud that harms students","Confront the colleague directly and threaten to report if it continues","Discuss informally with other colleagues first to get their input"],correct:1,why:"Academic fraud is a serious ethical and legal violation that harms students. Florida's Principles of Professional Conduct require educators to report known violations that harm students or the profession."},
+{n:38,c:6,comp:"Professional Conduct",diff:"Medium",stem:"A teacher scans an entire textbook chapter and emails it to all colleagues for shared instructional use. This action:",ch:["Is acceptable because the materials are for educational purposes","Violates copyright law — reproducing and distributing an entire chapter exceeds fair use guidelines","Is permitted under FERPA for professional sharing among educators","Is encouraged under Florida's collaborative professional learning standards"],correct:1,why:"Fair use allows limited reproduction for education — but scanning and distributing an entire chapter to multiple users exceeds fair use guidelines and violates copyright law, regardless of educational intent."},
+{n:39,c:6,comp:"Professional Conduct",diff:"Medium",stem:"Which action reflects APPROPRIATE maintenance of student records under FERPA?",ch:["Sharing a student's academic history with a classroom community volunteer","Storing student files in a locked cabinet and sharing only with authorized personnel on a need-to-know basis","Leaving student portfolios on a hallway table for parents to browse at open house","Discussing a student's disability diagnosis with other students' parents to build empathy"],correct:1,why:"FERPA requires secure storage and need-to-know access for all student records — locked storage with authorized-only access is the legally compliant and professionally appropriate procedure."},
+{n:40,c:7,comp:"Teaching ELLs",diff:"Easy",stem:"The Florida Consent Decree (1990) requires school districts to provide ELL students with:",ch:["Only bilingual education programs in the student's home language","Equal access to comprehensible instruction, appropriate ESOL services, and assessments that do not penalize students for limited English proficiency","Placement in self-contained ESOL classrooms until English proficiency is achieved","Exemption from all statewide assessments for the first three years in the U.S."],correct:1,why:"The Florida Consent Decree establishes the legal framework: equal access, comprehensible instruction, ESOL-qualified teachers, and appropriate assessment accommodations for all ELL students."},
+{n:41,c:7,comp:"Teaching ELLs",diff:"Easy",stem:"A student at WIDA ELP Level 1 (Entering) MOST likely demonstrates English proficiency by:",ch:["Writing multi-paragraph essays with minimal grammatical errors","Responding with single words, familiar phrases, and gestures in highly supported contexts","Participating fully in grade-level academic discourse without supports","Reading grade-level texts independently with vocabulary support"],correct:1,why:"WIDA Level 1 students communicate with single words, simple phrases, and rely heavily on visual and gestural support. Academic language production at this level is very limited."},
+{n:42,c:7,comp:"Teaching ELLs",diff:"Medium",stem:"An ELL student has been in the U.S. for four years, is proficient in social English, but is significantly below grade level in academic English. This is BEST explained by:",ch:["The student likely has an undiagnosed learning disability","The student still needs more time to develop BICS before CALP can emerge","The distinction between BICS (1–2 years to develop) and CALP (5–7 years to develop) — a typical ELL trajectory, not a disability indicator","The student's home language is negatively interfering with English development"],correct:2,why:"Cummins' BICS/CALP distinction is foundational. Social language (BICS) develops in 1–2 years; academic language (CALP) takes 5–7 years. This student's profile is a normal ELL trajectory — not a learning disability indicator."},
+{n:43,c:7,comp:"Teaching ELLs",diff:"Medium",stem:"A WIDA Level 2 ELL student in 7th-grade science is struggling to complete a lab report. Which scaffold is MOST appropriate?",ch:["Excuse the student from the lab report assignment entirely","Provide a sentence frame template for each section with content-specific vocabulary supplied","Have the student copy another student's completed lab report","Assign a one-sentence summary instead of the full lab report"],correct:1,why:"Sentence frames with content vocabulary allow Level 2 ELL students to access grade-level science content while supporting language production at their proficiency level — maintaining rigor while removing language barriers."},
+{n:44,c:7,comp:"Teaching ELLs",diff:"Hard",stem:"A SIOP lesson on persuasive text includes students at WIDA Levels 1–4. Which lesson design element is MOST essential?",ch:["One learning objective for the whole class with text differentiated by reading level","Both content objectives AND language objectives with tasks differentiated by language proficiency level","Grouping all ELL students for a parallel lesson delivered in the hallway","Providing translated materials for each student's home language"],correct:1,why:"SIOP requires both content AND language objectives with tasks matched to language proficiency — the defining feature of sheltered instruction. This dual-objective model ensures both content access and academic language development."},
+{n:45,c:7,comp:"Teaching ELLs",diff:"Medium",stem:"A Vietnamese student is quiet during whole-class instruction but participates enthusiastically in small groups. The teacher concludes the student is disrespectful. What should the teacher recognize?",ch:["The student needs individual accountability measures to increase participation","This may reflect a cultural communication norm — direct participation before an authority figure is considered inappropriate in some cultures, not disrespect","The student likely has social anxiety and should be referred for a 504 plan","The student is gifted and already understands the material without needing to participate"],correct:1,why:"Cultural competence requires distinguishing cultural communication norms from behavioral problems. In many Asian cultures, deference to authority in public settings is a form of respect — not disengagement or disrespect."},
+{n:46,c:7,comp:"Teaching ELLs",diff:"Medium",stem:"A 5th-grade student from Haiti code-switches between Creole and English during peer discussion. How should the teacher respond?",ch:["Prohibit use of Creole in the classroom to accelerate English acquisition","Recognize code-switching as sophisticated bilingual competence and allow strategic home language use as a bridge to academic English","Tell the student code-switching is inappropriate and confusing for peers","Refer the student to the ESOL teacher for additional language support"],correct:1,why:"Research (García, Cummins) confirms code-switching is a marker of advanced bilingual competence — not a deficit. Strategic use of the home language (translanguaging) supports comprehension and academic English development."},
+{n:47,c:7,comp:"Teaching ELLs",diff:"Hard",stem:"An ELL student exits ESOL services and subsequently begins to struggle academically. What is the MOST appropriate first step?",ch:["Re-enroll the student in ESOL services immediately without conducting a data review","Review the student's exit data and current performance to determine if re-evaluation of ELL services is warranted","Assume the student has a learning disability and refer to ESE for evaluation","Contact the parent and attribute the academic regression to the home environment"],correct:1,why:"Florida requires two-year monitoring of exited ELL students. If performance declines after exit, the school must review exit data and determine whether re-evaluation is warranted — a legal obligation and best practice."},
+{n:48,c:8,comp:"Literacy Strategies",diff:"Easy",stem:"Which reading strategy requires students to preview headings, bolded words, and graphics BEFORE reading to build a comprehension framework?",ch:["Round-robin reading","SQ3R — Survey, Question, Read, Recite, Review","Choral reading","Popcorn reading"],correct:1,why:"SQ3R's Survey step (previewing text features) activates prior knowledge, sets reading purpose, and builds a mental framework — enhancing comprehension before the first sentence is read."},
+{n:49,c:8,comp:"Literacy Strategies",diff:"Easy",stem:"A content-area teacher teaches students to identify cause-effect text structure and complete a graphic organizer tracking relationships. This strategy MOST directly supports:",ch:["Phonics development","Content area reading comprehension through text structure awareness","Reading fluency and automaticity","Phonemic awareness"],correct:1,why:"Text structure instruction is a Tier 1 high-leverage comprehension strategy. Explicit teaching of cause-effect, compare/contrast, and other structures improves reading comprehension across all content areas."},
+{n:50,c:8,comp:"Literacy Strategies",diff:"Medium",stem:"A biology teacher provides a vocabulary preview of Tier 3 terms before reading, then uses a graphic organizer mapping the sequence of phases after reading. Which literacy framework does this reflect?",ch:["Reciprocal teaching","Before-During-After (BDA) reading framework","Guided reading","Literature circles"],correct:1,why:"The BDA framework: Before (activate/vocab preview), During (monitor comprehension), After (synthesize/apply with graphic organizer). This teacher's sequence directly maps to the BDA instructional model."},
+{n:51,c:8,comp:"Literacy Strategies",diff:"Hard",stem:"Students answer literal questions about a historical document but cannot explain the author's purpose. Which strategy MOST directly addresses this gap?",ch:["Assign students to re-read the document three times on their own","Use a structured protocol: identify author, audience, occasion, purpose, and historical context before analyzing the text (SOAPSTone or HAPP)","Have students highlight all dates and proper nouns in the document","Create a class timeline of all events described in the document"],correct:1,why:"Identifying author, audience, occasion, purpose, and context (SOAPSTone or HAPP) builds inferential and critical reading skills — exactly what these students are missing when they can only answer literal questions."},
+{n:52,c:8,comp:"Literacy Strategies",diff:"Medium",stem:"A fluency probe shows a 4th-grade student reads 87 WCPM with 92% accuracy. Based on Hasbrouck & Tindal norms, this student is MOST likely:",ch:["Well above grade-level expectation and does not need fluency intervention","At or near the 25th percentile — below proficiency and likely in need of Tier 2 fluency intervention","Exactly at grade-level expectation for 4th grade","Below any measurable standard and requires immediate intensive Tier 3 intervention only"],correct:1,why:"Hasbrouck & Tindal place the 4th-grade 50th percentile at approximately 118–123 WCPM. At 87 WCPM, this student is near the 25th percentile — Tier 2 fluency intervention (repeated reading with feedback) is appropriate."},
+{n:53,c:8,comp:"Literacy Strategies",diff:"Medium",stem:"Which of the following describes a Tier 2 academic vocabulary word?",ch:["A highly technical term used only within a specific content area (e.g., photosynthesis, quadratic)","A high-utility word appearing across multiple content areas and academic contexts (e.g., analyze, compare, significant)","A basic high-frequency word learned through everyday conversation (e.g., run, big, house)","A proper noun associated with a historical event or geographic location"],correct:1,why:"Tier 2 words (Beck, McKeown & Kucan) are high-utility academic vocabulary critical across disciplines. Words like 'analyze,' 'contrast,' and 'significant' appear in all content areas — the highest-priority instructional targets."},
+{n:54,c:3,comp:"Instructional Delivery",diff:"Easy",stem:"A teacher provides structured demonstration followed by guided practice with immediate corrective feedback to a small group of students with mild intellectual disabilities. This approach BEST reflects:",ch:["Unstructured discovery learning","Explicit, structured direct instruction","Peer-led cooperative learning","Indirect inquiry-based instruction"],correct:1,why:"Research consistently supports explicit, structured teaching with teacher modeling, guided practice, and immediate corrective feedback for students with mild intellectual disabilities."},
+{n:55,c:1,comp:"Instructional Design & Planning",diff:"Medium",stem:"KWL charts, Venn diagrams, thematic webs, concept maps, cause-and-effect charts, timelines, and T-charts are all examples of:",ch:["Formal assessments","Group activities","Graphic organizers","Lesson plans"],correct:2,why:"All of these are graphic organizers — visual frameworks that help students organize, classify, and represent knowledge and relationships. They are planning and processing tools, not formal assessments or lesson plans."},
+{n:56,c:2,comp:"Learning Environments",diff:"Easy",stem:"To ensure ALL students are aware of semester-long course assignments and due dates, a teacher should:",ch:["Write assignments on the board daily for students to copy","Distribute a printed course syllabus with all assignments and due dates on the first day of class","Mail a letter home outlining all assignments for the semester","Post assignments on the school website as the only means of communication"],correct:1,why:"A printed course syllabus provides every student a tangible, durable reference document — ensuring universal, equitable access to assignment and due date information throughout the semester."},
+{n:57,c:4,comp:"Assessment Strategies",diff:"Easy",stem:"A teacher uses a thumbs-up / thumbs-sideways / thumbs-down check at the end of a lesson. This is an example of:",ch:["Summative assessment","Norm-referenced data collection","Informal formative assessment","Diagnostic assessment"],correct:2,why:"A quick visual check is an informal formative assessment — it provides immediate, low-stakes data about student understanding without a formal instrument, allowing the teacher to adjust instruction in real time."},
+{n:58,c:5,comp:"Professional Improvement",diff:"Medium",stem:"A veteran teacher mentors a new teacher on classroom management. Per research on effective mentoring, which approach produces the HIGHEST transfer of skills?",ch:["Give the new teacher a list of management tips to read independently","Co-observe a classroom, debrief with specific observation data, co-plan a management structure, and schedule a follow-up observation","Tell the new teacher to observe classes for one week independently before getting started","Invite the new teacher to attend a general management PD workshop with the rest of the staff"],correct:1,why:"Research (Knight, Aguilar) shows observation + data-based debrief + co-planning + follow-up observation produces the highest transfer — this coaching cycle is the foundation of effective instructional mentoring."},
+{n:59,c:6,comp:"Professional Conduct",diff:"Hard",stem:"A teacher shared a student's IEP details with another student's parent, believing it would help that parent understand the class structure. What violation occurred?",ch:["No violation — the teacher had good intentions and the information was shared informally","A FERPA violation — personally identifiable information from a student's educational record was disclosed without authorization","A Section 504 violation since IEP information is protected under 504","An IDEA violation only if the student receiving services is under the age of 14"],correct:1,why:"FERPA protects all personally identifiable information in a student's educational record, including IEP details. Sharing this with another student's parent without written consent is a clear FERPA violation — regardless of intent."},
+{n:60,c:8,comp:"Literacy Strategies",diff:"Hard",stem:"A 9th-grade history teacher wants students to read and think like historians. Which approach MOST effectively develops disciplinary literacy?",ch:["Have students read the textbook chapter and answer all end-of-chapter questions","Use primary source analysis protocols (HAPP: Historical context, Audience, Purpose, Point of view) alongside secondary sources, then construct a historical argument with evidence cited from both","Show a documentary about the historical period followed by class note-taking","Assign a research paper on the topic without providing explicit instruction in historical thinking skills"],correct:1,why:"Disciplinary literacy in history requires explicit instruction in historian habits: sourcing, contextualization, corroboration, and close reading. HAPP and similar protocols develop these analytical skills explicitly."}
+];
+
+const TOTAL=Q.length;
+let answers=new Array(TOTAL).fill(-1);
+let flagged=new Array(TOTAL).fill(false);
+let submitted=false;
+let currentQ=0;
+let timerSec=75*60;
+let timerInt=null;
+const LTRS=['A','B','C','D'];
+
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timerSec--;
+    updateTimer();
+    if(timerSec<=0){clearInterval(timerInt);submitExam();}
+  },1000);
+}
+
+function updateTimer(){
+  const m=Math.floor(timerSec/60),s=timerSec%60;
+  const el=document.getElementById('timer');
+  el.textContent=`${m}:${String(s).padStart(2,'0')}`;
+  el.className='timer-block'+(timerSec<600?' danger':timerSec<1200?' warn':'');
+}
+
+function buildNav(){
+  const g=document.getElementById('nav-grid');
+  g.innerHTML='';
+  Q.forEach((_,i)=>{
+    const b=document.createElement('button');
+    b.textContent=i+1;
+    b.onclick=()=>goToQ(i);
+    let cls='nav-btn';
+    if(submitted){
+      if(answers[i]===Q[i].correct) cls+=' correct';
+      else if(answers[i]>=0) cls+=' wrong';
+    } else {
+      if(flagged[i]) cls+=' flagged';
+      else if(answers[i]>=0) cls+=' answered';
+    }
+    if(i===currentQ) cls+=' active';
+    b.className=cls;
+    g.appendChild(b);
+  });
+}
+
+function goToQ(i){
+  currentQ=i;
+  buildNav();
+  document.getElementById('q-'+i).scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function filterNav(type,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>{
+    if(type==='all') b.style.display='';
+    else if(type==='unanswered') b.style.display=(answers[i]<0&&!submitted)?'':'none';
+    else if(type==='flagged') b.style.display=flagged[i]?'':'none';
+  });
+}
+
+function jumpComp(val){
+  if(!val) return;
+  const idx=Q.findIndex(q=>q.c===parseInt(val));
+  if(idx>=0) goToQ(idx);
+}
+
+function updateStats(){
+  const ans=answers.filter(a=>a>=0).length;
+  const fl=flagged.filter(Boolean).length;
+  document.getElementById('s-ans').textContent=ans;
+  document.getElementById('s-rem').textContent=TOTAL-ans;
+  document.getElementById('s-flag').textContent=fl;
+  document.getElementById('s-pct').textContent=Math.round(ans/TOTAL*100)+'%';
+  document.getElementById('prog-fill').style.width=(ans/TOTAL*100)+'%';
+  document.getElementById('prog-lbl').textContent=`${ans} of ${TOTAL} answered`;
+}
+
+function renderAll(){
+  const area=document.getElementById('questions-area');
+  area.innerHTML='';
+  Q.forEach((q,i)=>area.appendChild(buildCard(q,i)));
+}
+
+function buildCard(q,i){
+  const card=document.createElement('div');
+  card.className='q-card'+(flagged[i]?' flagged':'');
+  card.id='q-'+i;
+
+  const diffClass=q.diff==='Easy'?'easy':q.diff==='Hard'?'hard':'medium';
+
+  card.innerHTML=`
+    <div class="q-card-hdr">
+      <div class="q-meta">
+        <span class="q-num">Q${q.n}</span>
+        <span class="q-comp-tag">Competency ${q.c} — ${q.comp}</span>
+      </div>
+      <span class="diff-badge ${diffClass}">${q.diff}</span>
+    </div>
+    <div class="q-body">
+      <div class="q-stem">${q.stem}</div>
+      <div class="choices" id="choices-${i}"></div>
+      <div class="explanation" id="exp-${i}"></div>
+    </div>
+    <div class="q-footer">
+      <button class="flag-toggle${flagged[i]?' active':''}" id="ft-${i}" onclick="toggleFlag(${i})">
+        ${flagged[i]?'⚑ Unflag':'⚐ Flag for review'}
+      </button>
+      <div class="nav-arrows">
+        ${i>0?`<button class="nav-arrow" onclick="goToQ(${i-1})">← Prev</button>`:''}
+        ${i<TOTAL-1?`<button class="nav-arrow primary" onclick="goToQ(${i+1})">Next →</button>`:
+          `<button class="nav-arrow primary" onclick="submitExam()">Submit exam</button>`}
+      </div>
+    </div>`;
+
+  renderChoices(i,card);
+  return card;
+}
+
+function renderChoices(i,card){
+  const q=Q[i];
+  const container=card?card.querySelector(`#choices-${i}`):document.getElementById('choices-'+i);
+  if(!container) return;
+  container.innerHTML='';
+
+  q.ch.forEach((ch,ci)=>{
+    const d=document.createElement('div');
+    let cls='choice';
+    if(submitted){
+      cls+=' locked';
+      if(ci===q.correct) cls+=' correct-choice';
+      else if(ci===answers[i]&&answers[i]!==q.correct) cls+=' wrong-choice';
+    } else {
+      if(answers[i]===ci) cls+=' selected';
+    }
+    d.className=cls;
+
+    let icon='';
+    if(submitted){
+      if(ci===q.correct) icon='<span class="choice-icon" style="color:var(--pass)">✓</span>';
+      else if(ci===answers[i]) icon='<span class="choice-icon" style="color:var(--fail)">✗</span>';
+    }
+
+    d.innerHTML=`<span class="choice-ltr">${LTRS[ci]}</span><span style="flex:1">${ch}</span>${icon}`;
+    if(!submitted) d.onclick=()=>selectAnswer(i,ci);
+    container.appendChild(d);
+  });
+
+  if(submitted){
+    const expEl=card?card.querySelector(`#exp-${i}`):document.getElementById('exp-'+i);
+    if(expEl){
+      const isRight=answers[i]===q.correct;
+      expEl.style.display='block';
+      expEl.className='explanation '+(isRight?'correct-exp':'wrong-exp');
+      expEl.innerHTML=`<div class="exp-hdr ${isRight?'correct-exp':'wrong-exp'}">${isRight?'Correct':'Incorrect'} — Correct answer: ${LTRS[q.correct]}</div>${q.why}`;
+    }
+  }
+}
+
+function selectAnswer(i,ci){
+  answers[i]=ci;
+  currentQ=i;
+  const choicesEl=document.getElementById('choices-'+i);
+  if(!choicesEl) return;
+  choicesEl.querySelectorAll('.choice').forEach((d,ci2)=>{
+    d.className='choice'+(ci2===ci?' selected':'');
+  });
+  buildNav();
+  updateStats();
+}
+
+function toggleFlag(i){
+  flagged[i]=!flagged[i];
+  const btn=document.getElementById('ft-'+i);
+  const card=document.getElementById('q-'+i);
+  if(btn){ btn.className='flag-toggle'+(flagged[i]?' active':''); btn.textContent=flagged[i]?'⚑ Unflag':'⚐ Flag for review'; }
+  if(card){ card.className='q-card'+(flagged[i]?' flagged':''); }
+  buildNav();
+  updateStats();
+}
+
+function submitExam(){
+  const unanswered=answers.filter(a=>a<0).length;
+  if(unanswered>0&&!submitted){
+    if(!confirm(`You have ${unanswered} unanswered question${unanswered!==1?'s':''}. Submit anyway?`)) return;
+  }
+  submitted=true;
+  clearInterval(timerInt);
+
+  Q.forEach((_,i)=>renderChoices(i,null));
+  buildNav();
+
+  const correct=answers.filter((a,i)=>a===Q[i].correct).length;
+  const pct=Math.round(correct/TOTAL*100);
+  const pass=pct>=70;
+
+  const banner=document.getElementById('results-banner');
+  banner.className='results-banner show';
+  banner.scrollIntoView({behavior:'smooth',block:'start'});
+
+  document.getElementById('score-pct').textContent=pct+'%';
+  document.getElementById('score-pct').className='score-pct '+(pass?'pass':'fail');
+  document.getElementById('score-detail').innerHTML=`${correct} of ${TOTAL} correct`;
+  const badge=document.getElementById('pass-badge');
+  badge.className='pass-badge '+(pass?'pass':'fail');
+  badge.textContent=pass?'PASS — Above 70% threshold':'NEEDS IMPROVEMENT — Below 70% threshold';
+
+  const compMap={};
+  Q.forEach((q,i)=>{
+    if(!compMap[q.c]) compMap[q.c]={name:q.comp,c:0,t:0};
+    compMap[q.c].t++;
+    if(answers[i]===q.correct) compMap[q.c].c++;
+  });
+  const tbody=document.getElementById('comp-tbody');
+  tbody.innerHTML='';
+  Object.keys(compMap).sort((a,b)=>+a- +b).forEach(k=>{
+    const d=compMap[k];
+    const p=Math.round(d.c/d.t*100);
+    const barCls=p>=80?'high':p>=60?'mid':'low';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td>C${k} — ${d.name}</td>
+      <td><span class="comp-score ${p>=70?'pass':'fail'}">${p}% (${d.c}/${d.t})</span></td>
+      <td><div class="bar-track"><div class="bar-fill ${barCls}" style="width:${p}%"></div></div></td>`;
+    tbody.appendChild(tr);
+  });
+
+  buildAnswerKey(correct,pct);
+  document.getElementById('submit-btn').disabled=true;
+  document.getElementById('submit-btn').textContent='Submitted';
+}
+
+function buildAnswerKey(correct,pct){
+  const section=document.getElementById('answer-key-section');
+  section.className='answer-key-section show';
+
+  const grid=document.getElementById('ak-grid');
+  grid.innerHTML='';
+  Q.forEach((q,i)=>{
+    const isRight=answers[i]===q.correct;
+    const div=document.createElement('div');
+    div.className='ak-item '+(answers[i]<0?'':isRight?'correct-key':'wrong-key');
+    div.innerHTML=`<span class="ak-qn">Q${q.n}</span><span class="ak-ans">${LTRS[q.correct]}</span>`;
+    grid.appendChild(div);
+  });
+
+  const tbody=document.getElementById('ak-tbody');
+  tbody.innerHTML='';
+  Q.forEach((q,i)=>{
+    const isRight=answers[i]===q.correct;
+    const userAns=answers[i]>=0?LTRS[answers[i]]:'—';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`
+      <td><span class="ak-q-num">Q${q.n}</span><br><span style="font-size:11px;color:var(--gray-500);font-family:var(--mono)">${q.diff}</span></td>
+      <td>
+        <span class="ak-answer correct-ans">${LTRS[q.correct]}</span>
+        ${!isRight&&answers[i]>=0?`<span style="font-size:11px;color:var(--fail);font-family:var(--mono);margin-left:6px">You: ${userAns}</span>`:''}
+      </td>
+      <td style="font-size:11px;color:var(--gray-500);font-family:var(--mono)">C${q.c} — ${q.comp}</td>
+      <td class="ak-why">${q.why}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function restartExam(){
+  if(!confirm('Restart the exam? All answers will be cleared.')) return;
+  answers=new Array(TOTAL).fill(-1);
+  flagged=new Array(TOTAL).fill(false);
+  submitted=false;
+  currentQ=0;
+  timerSec=75*60;
+  clearInterval(timerInt);
+  document.getElementById('results-banner').className='results-banner';
+  document.getElementById('answer-key-section').className='answer-key-section';
+  document.getElementById('submit-btn').disabled=false;
+  document.getElementById('submit-btn').textContent='Submit Exam';
+  renderAll();
+  buildNav();
+  updateStats();
+  updateTimer();
+  startTimer();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+renderAll();
+buildNav();
+updateStats();
+updateTimer();
+startTimer();
+</script>
+</body>
+</html>
